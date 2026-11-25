@@ -9,7 +9,7 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
     [SerializeField] private GameObject bombExplosion; // GameObject with explosion animation
 
     [Header("Bomb Movement")]
-    [SerializeField] private float moveSpeed = 0.5f; // move speed of Bomb movement
+    private float moveSpeed = 0.7f; // move speed of Bomb movement
 
     [Header("Bomb Stats")]
     public int bombMaxHealth = 1; // max health
@@ -19,7 +19,7 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
     private int lastDamageFrame = -1;
 
     [Header("Bomb Explosion Settings")]
-    [SerializeField] private float explosionDuration = 0.3f; // duration in seconds to wait for the explosion animation to finish before destroying the Bomb
+    private float explosionDuration = 0.3f; // duration in seconds to wait for the explosion animation to finish before destroying the Bomb
 
     public override void OnNetworkSpawn()
     {
@@ -89,7 +89,7 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
                 break;
             case "InvisibleWall2":
                 NetworkObject netObj = GetComponent<NetworkObject>();
-                if (netObj != null) netObj.Despawn(true);
+                if (netObj != null && netObj.IsSpawned) netObj.Despawn(false);
                 else Destroy(gameObject);
                 break;
             default:
@@ -146,9 +146,13 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
         }
     }
 
-    void OnDestroy()
+    [Rpc(SendTo.ClientsAndHost)]
+    private void HideDeathVisualsClientRpc()
     {
-        NotifyManagerOnDeath(); // fallback for InvisibleWall2 destruction
+        if (bombExplosion != null)
+        {
+            bombExplosion.SetActive(false);
+        }
     }
 
     IEnumerator DestroySequence()
@@ -158,7 +162,8 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
         NetworkObject netObj = GetComponent<NetworkObject>();
         if (netObj != null && netObj.IsSpawned)
         {
-            netObj.Despawn(true);
+            HideDeathVisualsClientRpc();
+            netObj.Despawn(false);
         }
         else
         {

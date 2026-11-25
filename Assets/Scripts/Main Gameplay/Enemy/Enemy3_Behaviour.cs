@@ -11,35 +11,37 @@ public class Enemy3_Behaviour : NetworkBehaviour, IEnemyDamageable
     [SerializeField] private GameObject enemy3BulletPrefab; // bullet prefab
 
     [Header("Enemy 3 Movement")]
-    [SerializeField] private float moveSpeed = 0.4f; // move speed of Enemy
-    [SerializeField] private float moveDuration = 6f; // duration moving forward before stopping to execute the spinning shoot attack
+    private float moveSpeed = 0.5f; // move speed of Enemy
+    private float moveDuration = 3f; // duration moving forward before stopping to execute the spinning shoot attack
 
     [Header("Enemy 3 Spin Attack Settings")]
-    [SerializeField] private float spinDuration = 3f; // duration to complete full rotation
-    [SerializeField] private float totalRotationDegrees = 360f; // degree rotation for the Enemy when it attacks (shoots bullets)
-    [SerializeField] private float fireRateDuringSpin = 0.2f; // delay between the bullet shots
+    private float spinDuration = 3f; // duration to complete full rotation
+    private float totalRotationDegrees = 360f; // degree rotation for the Enemy when it attacks (shoots bullets)
+    private float fireRateDuringSpin = 0.2f; // delay between the bullet shots
 
     [Header("Enemy 3 Combat Stats")]
-    public int enemy3MaxHealth = 8; // amount of player bullets it takes to kill
+    public int enemy3MaxHealth = 12; // amount of player bullets it takes to kill
     private int enemy3CurrentHealth; // current health variable for Enemy
     private bool isDeadEnemy3; // bool variable for when bomb is dead or not
     private bool hasUnregistered = false;
     private int lastDamageFrame = -1;
 
     [Header("Enemy 3 Bullet Settings")]
-    [SerializeField] private float bulletSpeed = 3f; // speed at which the enemy bullet moves to the left from the Enemy's facing direction
+    private float bulletSpeed = 3f; // speed at which the enemy bullet moves to the left from the Enemy's facing direction
 
     [Header("Enemy 3 Death Settings")]
-    [SerializeField] private float explosionDuration = 0.3f; // duration in seconds to wait for the explosion animation to finish before destroying the Enemy
+    private float explosionDuration = 0.3f; // duration in seconds to wait for the explosion animation to finish before destroying the Enemy
 
     private bool isAttacking = false;
+
+    private bool hasStartedEnemyRoutine = false;
 
 
     public override void OnNetworkSpawn()
     {
         if (!IsServer) return;
 
-        SpawnEnemy3Bullets();
+        SetEnemy3Health();
     }
 
     void Update()
@@ -56,7 +58,7 @@ public class Enemy3_Behaviour : NetworkBehaviour, IEnemyDamageable
         HandleCollisionEnemy3(collision);
     }
 
-    void SpawnEnemy3Bullets()
+    void SetEnemy3Health()
     {
         enemy3CurrentHealth = enemy3MaxHealth;
 
@@ -65,8 +67,13 @@ public class Enemy3_Behaviour : NetworkBehaviour, IEnemyDamageable
         {
             enemyExplosion.SetActive(false);
         }
+    }
 
-        // Enemy shooting coroutine
+    private void StartEnemy3Routine()
+    {
+        if (hasStartedEnemyRoutine || isDeadEnemy3) return;
+        hasStartedEnemyRoutine = true;
+
         StartCoroutine(Enemy3SequenceRoutine());
     }
 
@@ -186,12 +193,15 @@ public class Enemy3_Behaviour : NetworkBehaviour, IEnemyDamageable
     {
         switch (collision.tag)
         {
+            case "StartEnemyRoutine": // enemy starts its routine after hitting an invisible wall with this tag
+                StartEnemy3Routine();
+                break;
             case "Player":
                 Enemy3Death();
                 break;
             case "InvisibleWall2":
                 NetworkObject netObj = GetComponent<NetworkObject>();
-                if (netObj != null) netObj.Despawn(true);
+                if (netObj != null && netObj.IsSpawned) netObj.Despawn(false);
                 else Destroy(gameObject);
                 break;
             default:
@@ -251,9 +261,13 @@ public class Enemy3_Behaviour : NetworkBehaviour, IEnemyDamageable
         }
     }
 
-    void OnDestroy()
+    [Rpc(SendTo.ClientsAndHost)]
+    private void HideDeathVisualsClientRpc()
     {
-        NotifyManagerOnDeath(); // fallback for InvisibleWall2 destruction
+        if (enemyExplosion != null)
+        {
+            enemyExplosion.SetActive(false);
+        }
     }
 
     IEnumerator DestroySequence()
@@ -263,7 +277,8 @@ public class Enemy3_Behaviour : NetworkBehaviour, IEnemyDamageable
         NetworkObject netObj = GetComponent<NetworkObject>();
         if (netObj != null && netObj.IsSpawned)
         {
-            netObj.Despawn(true);
+            HideDeathVisualsClientRpc();
+            netObj.Despawn(false);
         }
         else
         {

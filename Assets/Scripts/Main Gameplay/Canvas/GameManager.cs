@@ -51,7 +51,8 @@ public class GameManager : NetworkBehaviour
     {
         // automatically count all pre-placed scene enemies via listing all Game Objects with tag "Enemy"
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        activeEnemyCount = enemies.Length; // sets initial Enemy count via length gathered from the List
+        GameObject[] bosses = GameObject.FindGameObjectsWithTag("Boss");
+        activeEnemyCount = enemies.Length + bosses.Length; // sets initial Enemy count via length gathered from the List
     }
 
     // method to decrease current enemy count and trigger Win

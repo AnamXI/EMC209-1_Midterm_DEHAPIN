@@ -9,6 +9,11 @@ TagManager:
   - InvisibleWall2
   - Player1HealthBar
   - Player2HealthBar
+  - Boss
+  - StartEnemyRoutine
+  - StartEnemyBossRoutine
+  - PlayerBullet
+  - EnemyBullet
   layers:
   - Default
   - TransparentFX

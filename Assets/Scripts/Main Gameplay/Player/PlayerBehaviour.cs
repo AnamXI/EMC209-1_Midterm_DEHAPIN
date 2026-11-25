@@ -26,17 +26,16 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
     [SerializeField] private Transform player2BulletSpawner;
 
     [Header("Movement & Bullet Settings")]
-    [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float bulletSpeed = 10f;
+    private float moveSpeed = 4f;
+    private float bulletSpeed = 10f;
 
     [Header("Player Combat Stats")]
-    [SerializeField] private int playerMaxHealth = 3;
-    // private int netPlayerHealth;
+    private int playerMaxHealth = 10;
     private int lastDamageFrame = -1;
     private bool isDeadPlayer;
 
     [Header("Player Death Settings")]
-    [SerializeField] private float explosionDuration = 0.6f; // duration in seconds to wait for the explosion animation to finish before destroying the Player
+    private float explosionDuration = 0.6f; // duration in seconds to wait for the explosion animation to finish before destroying the Player
 
     // Active variables assigned automatically based on player ID
     private GameObject playerGameObject;
@@ -68,7 +67,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
 
         netPlayerHealth.OnValueChanged += OnHealthChanged;
 
-        // Try immediately (works if UI already exists)
         TryBindHealthBar();
         UpdateHealthBarUI(netPlayerHealth.Value);
     }
@@ -87,7 +85,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
             {
                 healthBarBound = true;
                 UpdateHealthBarUI(netPlayerHealth.Value); // apply current health once bound
-                Debug.Log($"[PlayerBehaviour] Health bar bound: {tag}");
             }
         }
     }
@@ -101,7 +98,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
 
     void Update()
     {
-        // Keep trying to bind until the UI scene loads
         if (!healthBarBound)
         {
             TryBindHealthBar();
@@ -148,10 +144,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
         if (playerGameObject != null)
         {
             activeRb = playerGameObject.GetComponentInChildren<Rigidbody2D>();
-            if (activeRb == null)
-            {
-                Debug.LogError("Rigidbody2D component is missing from the active player child object or its children!", playerGameObject);
-            }
         }
     }
 
@@ -172,17 +164,12 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
     private void OnHealthChanged(int oldHealth, int newHealth)
     {
         UpdateHealthBarUI(newHealth);
-        if (activeHealthBarImage == null)
-        {
-            Debug.Log("null mo to");
-        }
     }
 
     private void UpdateHealthBarUI(int currentHealth)
     {
         if (activeHealthBarImage != null)
         {
-            // Maps current health to 0.0 - 1.0 fill amount ratio
             activeHealthBarImage.fillAmount = (float)currentHealth / playerMaxHealth;
         }
     }
@@ -216,7 +203,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
 
         Vector2 moveDir = inputVector.normalized;
         
-        // Drive movement through Rigidbody2D velocity so collisions resolve smoothly without jitter
         activeRb.linearVelocity = moveDir * moveSpeed;
     }
 
@@ -253,10 +239,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
                 }
             }
         }
-        else
-        {
-            Debug.LogWarning("Active Bullet Prefab or Spawner is not assigned in the PlayerBehaviour inspector!");
-        }
     }
 
     public void TakeDamage(int damageAmount)
@@ -273,6 +255,14 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
         {
             PlayerDeath();
         }
+    }
+
+    public void KillInstantly()
+    {
+        if (!IsServer || isDeadPlayer) return;
+
+        netPlayerHealth.Value = 0;
+        PlayerDeath();
     }
 
     void PlayerDeath()

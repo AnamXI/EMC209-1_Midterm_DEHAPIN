@@ -18,7 +18,7 @@ public class BulletBehaviour : NetworkBehaviour
         if (hasHit) return;
         if (!IsServer) return;
 
-        if (collision.CompareTag("Enemy") || collision.CompareTag("InvisibleWall"))
+        if (collision.CompareTag("Enemy") || collision.CompareTag("EnemyBullet") || collision.CompareTag("Boss") || collision.CompareTag("InvisibleWall"))
         {
             hasHit = true;
 

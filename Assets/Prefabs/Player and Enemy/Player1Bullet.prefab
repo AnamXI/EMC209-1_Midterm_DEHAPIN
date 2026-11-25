@@ -13,12 +13,12 @@ GameObject:
   - component: {fileID: 1467855568856055088}
   - component: {fileID: 7425797480443899136}
   - component: {fileID: 6995211282694856054}
-  - component: {fileID: 5745880179585750684}
   - component: {fileID: 2523269779651407248}
+  - component: {fileID: 5745880179585750684}
   - component: {fileID: -357444036496922832}
   m_Layer: 0
   m_Name: Player1Bullet
-  m_TagString: Untagged
+  m_TagString: PlayerBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -183,18 +183,6 @@ CapsuleCollider2D:
   m_Offset: {x: 6.936207e-17, y: 0.0030356736}
   m_Size: {x: 0.08999974, y: 0.17096512}
   m_Direction: 0
---- !u!114 &5745880179585750684
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5638399730752535662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c533ebe0b2b052045a4e22b39ae5c275, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BulletBehaviour
 --- !u!114 &2523269779651407248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -222,6 +210,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &5745880179585750684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5638399730752535662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c533ebe0b2b052045a4e22b39ae5c275, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &-357444036496922832
 MonoBehaviour:
   m_ObjectHideFlags: 0

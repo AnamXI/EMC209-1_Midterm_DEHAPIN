@@ -46,12 +46,12 @@ public class NetworkMainMenuController : NetworkBehaviour
             NetworkManager.Singleton.Shutdown();
         }
 
-        // Check if we just returned from a match
+        // checks if returning from gameplay
         if (IsReturningFromGame)
         {
-            IsReturningFromGame = false; // Reset flag
+            IsReturningFromGame = false; // reset flag
             InitializeMenuState();
-            TransitionToHostAndClientMenu(); // Lands right on the Host/Client buttons cleanly!
+            TransitionToHostAndClientMenu(); // lands back to host and client button view
         }
         else
         {
@@ -155,7 +155,7 @@ public class NetworkMainMenuController : NetworkBehaviour
 
     public void ClientButtonClick()
     {
-        // If a failed host attempt left the transport/manager listening, shut down cleanly first
+        // if a failed host attempt left the transport/manager listening, shut down cleanly first
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
         {
             NetworkManager.Singleton.Shutdown();
@@ -257,7 +257,6 @@ public class NetworkMainMenuController : NetworkBehaviour
                 StatusField.text = "Host already exists or Port 7777 is busy!";
             }
 
-            // DO NOT switch panels. hostAndClientButtonsPanel active so Client button remains clickable
             SetMenuPanelActive(hostAndClientButtonsPanel, true);
             SetMenuPanelActive(loadingScreenPanel, false);
         }
@@ -279,7 +278,6 @@ public class NetworkMainMenuController : NetworkBehaviour
             
             if (IPInputField != null)
             {
-                // IPInputField.ActivateInputField();
                 Invoke(nameof(RefocusInputField), 0.01f);
             }
             return; 
@@ -379,7 +377,6 @@ public class NetworkMainMenuController : NetworkBehaviour
     {
         UpdateHostUIState();
 
-        // If we are intentionally returning from game or shut down, don't flash error states
         if (IsReturningFromGame || NetworkManager.Singleton == null || !NetworkManager.Singleton.IsListening)
         {
             return;

@@ -17,7 +17,7 @@ public class EnemyBulletBehaviour : NetworkBehaviour
 
         if (hasHit) return;
 
-        if (collision.CompareTag("Player") || collision.CompareTag("InvisibleWall"))
+        if (collision.CompareTag("Player") || collision.CompareTag("PlayerBullet") || collision.CompareTag("InvisibleWall"))
         {
             hasHit = true;
             

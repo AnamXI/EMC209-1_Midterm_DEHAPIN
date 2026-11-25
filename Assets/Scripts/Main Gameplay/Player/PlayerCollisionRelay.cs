@@ -14,6 +14,15 @@ public class PlayerCollisionRelay : NetworkBehaviour
     {
         if (!IsServer) return;
 
+        if (collision.CompareTag("Boss"))
+        {
+            if (playerBehaviour != null)
+            {
+                playerBehaviour.KillInstantly();
+            }
+            return;
+        }
+
         if (collision.CompareTag("Enemy"))
         {
             if (playerBehaviour != null)

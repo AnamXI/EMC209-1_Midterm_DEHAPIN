@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 8308880265884623602}
   - component: {fileID: -8769426570597820917}
   - component: {fileID: -4640247401008404818}
-  - component: {fileID: -838669448947817630}
   - component: {fileID: 7647960695014581841}
+  - component: {fileID: -838669448947817630}
   - component: {fileID: 8546954702804977393}
   m_Layer: 0
   m_Name: Enemy3Bullet
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -160,18 +160,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.05999977, y: 0.1354466}
   m_Direction: 0
---- !u!114 &-838669448947817630
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2851333186774992218}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4dfa0895460604944a26d80744ef8600, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletBehaviour
 --- !u!114 &7647960695014581841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,6 +187,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &-838669448947817630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2851333186774992218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dfa0895460604944a26d80744ef8600, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &8546954702804977393
 MonoBehaviour:
   m_ObjectHideFlags: 0
