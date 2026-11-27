@@ -9,23 +9,30 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
     [SerializeField] private GameObject bombExplosion; // GameObject with explosion animation
 
     [Header("Bomb Movement")]
-    [SerializeField] private float moveSpeed = 0.5f; // move speed of Bomb movement
+    private float moveSpeed = 0.5f; // move speed of Bomb movement
+    private float routineMoveSpeed = 0.7f; // move speed of Bomb after hitting StartEnemyRoutine
+    private bool hasStartedBombRoutine = false;
 
     [Header("Bomb Stats")]
-    public int bombMaxHealth = 1; // max health
+    private int bombMaxHealth = 2; // max health
     private int bombCurrentHealth; // current health variable for bomb
     private bool isBombExplode; // bool variable for when bomb is dead or not
     private bool hasUnregistered = false;
     private int lastDamageFrame = -1;
 
     [Header("Bomb Explosion Settings")]
-    [SerializeField] private float explosionDuration = 0.3f; // duration in seconds to wait for the explosion animation to finish before destroying the Bomb
+    private float explosionDuration = 0.3f; // duration in seconds to wait for the explosion animation to finish before destroying the Bomb
 
     public override void OnNetworkSpawn()
     {
+        if (bombExplosion != null)
+        {
+            bombExplosion.SetActive(false);
+        }
+
         if (!IsServer) return;
         
-        SetBombExplosion(); 
+        SetBombHealth(); 
     }
 
     void Update()
@@ -43,7 +50,7 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
         HandleCollisionBomb(collision);
     }
 
-    void SetBombExplosion()
+    void SetBombHealth()
     {
         bombCurrentHealth = bombMaxHealth;
 
@@ -52,6 +59,14 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
         {
             bombExplosion.SetActive(false);
         }
+    }
+
+    private void StartBombRoutine()
+    {
+        if (hasStartedBombRoutine || isBombExplode) return;
+        hasStartedBombRoutine = true;
+
+        moveSpeed = routineMoveSpeed;
     }
 
     void MoveBomb()
@@ -84,12 +99,16 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
     {
         switch (collision.tag)
         {
+            case "StartEnemyRoutine":
+                StartBombRoutine();
+                break;
             case "Player":
                 BombExplode();
                 break;
             case "InvisibleWall2":
+                NotifyManagerOnDeath();
                 NetworkObject netObj = GetComponent<NetworkObject>();
-                if (netObj != null) netObj.Despawn(true);
+                if (netObj != null && netObj.IsSpawned) netObj.Despawn(true);
                 else Destroy(gameObject);
                 break;
             default:
@@ -146,9 +165,13 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
         }
     }
 
-    void OnDestroy()
+    [Rpc(SendTo.ClientsAndHost)]
+    private void HideDeathVisualsClientRpc()
     {
-        NotifyManagerOnDeath(); // fallback for InvisibleWall2 destruction
+        if (bombExplosion != null)
+        {
+            bombExplosion.SetActive(false);
+        }
     }
 
     IEnumerator DestroySequence()
@@ -158,6 +181,7 @@ public class Bomb_Behaviour : NetworkBehaviour, IEnemyDamageable
         NetworkObject netObj = GetComponent<NetworkObject>();
         if (netObj != null && netObj.IsSpawned)
         {
+            HideDeathVisualsClientRpc();
             netObj.Despawn(true);
         }
         else

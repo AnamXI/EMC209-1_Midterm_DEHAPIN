@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 5596609369385852703}
   - component: {fileID: 3607399360920166194}
   - component: {fileID: 8462637663564395885}
-  - component: {fileID: -4413066639138258836}
   - component: {fileID: 1447349589534633835}
+  - component: {fileID: -4413066639138258836}
   - component: {fileID: 513337596644412662}
   m_Layer: 0
   m_Name: Enemy1Bullet
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -82,8 +82,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1874488421
-  m_SortingLayer: 4
+  m_SortingLayerID: -910658377
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3476420783512690852, guid: 8a7646be40cbd184689410f3fb4fbc81, type: 3}
@@ -159,18 +159,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.0439758
---- !u!114 &-4413066639138258836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2978634239641557920}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4dfa0895460604944a26d80744ef8600, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletBehaviour
 --- !u!114 &1447349589534633835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,6 +186,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &-4413066639138258836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2978634239641557920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dfa0895460604944a26d80744ef8600, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &513337596644412662
 MonoBehaviour:
   m_ObjectHideFlags: 0

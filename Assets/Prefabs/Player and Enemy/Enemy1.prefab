@@ -78,8 +78,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 1959137659
-  m_SortingLayer: 5
+  m_SortingLayerID: -910658377
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7808041782832239371, guid: 775b1ea48333ccc499a23bd9d457ffdf, type: 3}
@@ -228,7 +228,7 @@ GameObject:
   - component: {fileID: 2338223632817940049}
   m_Layer: 0
   m_Name: Enemy1
-  m_TagString: Enemy
+  m_TagString: Enemy1
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -298,14 +298,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1610117220
+  GlobalObjectIdHash: 419295625
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -330,12 +330,6 @@ MonoBehaviour:
   enemyExplosion: {fileID: 4816914112442887705}
   enemy1BulletSpawner: {fileID: 7490165941414529363}
   enemy1BulletPrefab: {fileID: 2978634239641557920, guid: 547daa85e1595994da2dff2ef04b6648, type: 3}
-  moveSpeed: 0.5
-  enemy1MaxHealth: 3
-  shortInterval: 0.25
-  shootPause: 2
-  bulletSpeed: 2
-  explosionDuration: 0.3
 --- !u!50 &2220128456948194864
 Rigidbody2D:
   serializedVersion: 5
@@ -486,8 +480,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1874488421
-  m_SortingLayer: 4
+  m_SortingLayerID: -910658377
+  m_SortingLayer: 8
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7251630685031333018, guid: cdaa7df4c5a87944ca7212d36b2137fa, type: 3}
@@ -508,6 +502,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 145229968960167964}
     m_Modifications:
+    - target: {fileID: 3196769894948417607, guid: ee88c86396ec6874e8abc90fd2074775, type: 3}
+      propertyPath: m_SortingLayer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3196769894948417607, guid: ee88c86396ec6874e8abc90fd2074775, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -910658377
+      objectReference: {fileID: 0}
     - target: {fileID: 4890554638344192164, guid: ee88c86396ec6874e8abc90fd2074775, type: 3}
       propertyPath: m_Name
       value: Enemy1and2Exhaust_Top
@@ -614,6 +616,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4309291607795981650, guid: 0f631468e27219b4ebc35ed212c30dd2, type: 3}
+      propertyPath: m_SortingLayer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4309291607795981650, guid: 0f631468e27219b4ebc35ed212c30dd2, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -910658377
+      objectReference: {fileID: 0}
     - target: {fileID: 8941334364632337828, guid: 0f631468e27219b4ebc35ed212c30dd2, type: 3}
       propertyPath: m_Name
       value: EnemyExplosion
@@ -631,6 +641,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 145229968960167964}
     m_Modifications:
+    - target: {fileID: 2147367452212382722, guid: cef66d681361bd248896e157e090d7be, type: 3}
+      propertyPath: m_SortingLayer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2147367452212382722, guid: cef66d681361bd248896e157e090d7be, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -910658377
+      objectReference: {fileID: 0}
     - target: {fileID: 6000598177065426056, guid: cef66d681361bd248896e157e090d7be, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.35

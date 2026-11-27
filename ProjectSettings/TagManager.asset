@@ -9,6 +9,18 @@ TagManager:
   - InvisibleWall2
   - Player1HealthBar
   - Player2HealthBar
+  - Boss
+  - StartEnemyRoutine
+  - StartEnemyBossRoutine
+  - PlayerBullet
+  - EnemyBullet
+  - Enemy1
+  - Enemy2
+  - Enemy3
+  - Bomb
+  - InvisibleWall2.5
+  - Enemy4
+  - StartEnemy4Routine
   layers:
   - Default
   - TransparentFX
@@ -60,6 +72,27 @@ TagManager:
     locked: 0
   - name: 5
     uniqueID: 1959137659
+    locked: 0
+  - name: 6
+    uniqueID: 706104891
+    locked: 0
+  - name: 7
+    uniqueID: 2192823771
+    locked: 0
+  - name: 8
+    uniqueID: 3384308919
+    locked: 0
+  - name: 9
+    uniqueID: 3135760737
+    locked: 0
+  - name: 10
+    uniqueID: 593068205
+    locked: 0
+  - name: 11
+    uniqueID: 258161929
+    locked: 0
+  - name: 12
+    uniqueID: 1318528165
     locked: 0
   m_RenderingLayers:
   - Default

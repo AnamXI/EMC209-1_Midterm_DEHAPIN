@@ -6,39 +6,35 @@ using Unity.Netcode;
 
 public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
 {
-    [Header("Netcode Prep / Local Testing")]
-    [Tooltip("Set to 0 for Player 1, 1 for Player 2. Later, Netcode will handle this automatically via OwnerClientId.")]
-
     [Header("Player Configuration")]
-    [SerializeField] private GameObject player1GameObject;
-    [SerializeField] private GameObject player2GameObject;
+    [SerializeField] private GameObject player1GameObject; // player 1 prefab
+    [SerializeField] private GameObject player2GameObject; // player 2 prefab
 
     [Header("Player Visuals and Explosion")]
-    [SerializeField] private GameObject player1Visuals;
-    [SerializeField] private GameObject player2Visuals;
-    [SerializeField] private GameObject player1Explosion;
-    [SerializeField] private GameObject player2Explosion;
+    [SerializeField] private GameObject player1Visuals; // player 1 spaceship visuals
+    [SerializeField] private GameObject player2Visuals; // player 2 spaceship visuals
+    [SerializeField] private GameObject player1Explosion; // player 1 explosion visual
+    [SerializeField] private GameObject player2Explosion; // player 2 explosion visual
 
     [Header("Shooting & Bullets Configuration")]
-    [SerializeField] private GameObject player1BulletPrefab;
-    [SerializeField] private GameObject player2BulletPrefab;
-    [SerializeField] private Transform player1BulletSpawner;
-    [SerializeField] private Transform player2BulletSpawner;
+    [SerializeField] private GameObject player1BulletPrefab; // player 1 bullet prefab
+    [SerializeField] private GameObject player2BulletPrefab; // player 2 bullet prefab
+    [SerializeField] private Transform player1BulletSpawner; // player 1 bullet spawner
+    [SerializeField] private Transform player2BulletSpawner; // player 2 bullet spawner
 
     [Header("Movement & Bullet Settings")]
-    [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float bulletSpeed = 10f;
+    private float moveSpeed = 4f; // player movement speed
+    private float bulletSpeed = 10f; // player bullet speed
 
     [Header("Player Combat Stats")]
-    [SerializeField] private int playerMaxHealth = 3;
-    // private int netPlayerHealth;
+    private int playerMaxHealth = 30; // player max health
     private int lastDamageFrame = -1;
-    private bool isDeadPlayer;
+    private bool isDeadPlayer; // reference bool variable for player death
 
     [Header("Player Death Settings")]
-    [SerializeField] private float explosionDuration = 0.6f; // duration in seconds to wait for the explosion animation to finish before destroying the Player
+    private float explosionDuration = 0.6f; // duration in seconds to wait for the explosion animation to finish before destroying the Player
 
-    // Active variables assigned automatically based on player ID
+    // Active (reference) variables assigned automatically based on player ID
     private GameObject playerGameObject;
     private GameObject playerVisuals;
     private GameObject playerExplosion;
@@ -47,16 +43,15 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
     private Image activeHealthBarImage;
     private Rigidbody2D activeRb;
 
-    // Physics & Input caching
+    // Physics & Input caching (storing player movement direction from user input)
     private Vector2 inputVector;
 
-    // Networked health variable so fillAmount stays perfectly synced across clients
+    // Networked player health variable so fillAmount stays perfectly synced across clients
     private NetworkVariable<int> netPlayerHealth = new NetworkVariable<int>(
         3, 
         NetworkVariableReadPermission.Everyone, 
         NetworkVariableWritePermission.Server
     );
-
 
     private bool healthBarBound = false;
 
@@ -68,7 +63,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
 
         netPlayerHealth.OnValueChanged += OnHealthChanged;
 
-        // Try immediately (works if UI already exists)
         TryBindHealthBar();
         UpdateHealthBarUI(netPlayerHealth.Value);
     }
@@ -87,7 +81,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
             {
                 healthBarBound = true;
                 UpdateHealthBarUI(netPlayerHealth.Value); // apply current health once bound
-                Debug.Log($"[PlayerBehaviour] Health bar bound: {tag}");
             }
         }
     }
@@ -101,7 +94,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
 
     void Update()
     {
-        // Keep trying to bind until the UI scene loads
         if (!healthBarBound)
         {
             TryBindHealthBar();
@@ -148,10 +140,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
         if (playerGameObject != null)
         {
             activeRb = playerGameObject.GetComponentInChildren<Rigidbody2D>();
-            if (activeRb == null)
-            {
-                Debug.LogError("Rigidbody2D component is missing from the active player child object or its children!", playerGameObject);
-            }
         }
     }
 
@@ -172,17 +160,12 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
     private void OnHealthChanged(int oldHealth, int newHealth)
     {
         UpdateHealthBarUI(newHealth);
-        if (activeHealthBarImage == null)
-        {
-            Debug.Log("null mo to");
-        }
     }
 
     private void UpdateHealthBarUI(int currentHealth)
     {
         if (activeHealthBarImage != null)
         {
-            // Maps current health to 0.0 - 1.0 fill amount ratio
             activeHealthBarImage.fillAmount = (float)currentHealth / playerMaxHealth;
         }
     }
@@ -216,7 +199,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
 
         Vector2 moveDir = inputVector.normalized;
         
-        // Drive movement through Rigidbody2D velocity so collisions resolve smoothly without jitter
         activeRb.linearVelocity = moveDir * moveSpeed;
     }
 
@@ -253,10 +235,6 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
                 }
             }
         }
-        else
-        {
-            Debug.LogWarning("Active Bullet Prefab or Spawner is not assigned in the PlayerBehaviour inspector!");
-        }
     }
 
     public void TakeDamage(int damageAmount)
@@ -273,6 +251,14 @@ public class PlayerBehaviour : NetworkBehaviour, IPlayerDamageable
         {
             PlayerDeath();
         }
+    }
+
+    public void KillInstantly()
+    {
+        if (!IsServer || isDeadPlayer) return;
+
+        netPlayerHealth.Value = 0;
+        PlayerDeath();
     }
 
     void PlayerDeath()

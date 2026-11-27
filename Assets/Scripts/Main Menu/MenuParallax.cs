@@ -16,7 +16,6 @@ public class MenuParallax : MonoBehaviour
 
     private void Update()
     {
-        // Make sure a mouse is connected to prevent null reference errors
         if (Mouse.current == null) return;
 
         Vector2 mousePos = Mouse.current.position.ReadValue();

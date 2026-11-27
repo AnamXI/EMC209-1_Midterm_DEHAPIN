@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 3452588093781348541}
   - component: {fileID: -7251858143569407851}
   - component: {fileID: 6631283913930353207}
-  - component: {fileID: -7144511127914911647}
   - component: {fileID: -7981129242324867494}
+  - component: {fileID: -7144511127914911647}
   - component: {fileID: 1809969981607240402}
   m_Layer: 0
   m_Name: Enemy2Bullet
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -82,8 +82,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1874488421
-  m_SortingLayer: 4
+  m_SortingLayerID: -2102143525
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -4956068135557064702, guid: 8a7646be40cbd184689410f3fb4fbc81, type: 3}
@@ -160,18 +160,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 0.05999977, y: 0.1354466}
   m_Direction: 0
---- !u!114 &-7144511127914911647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7908945656235501483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4dfa0895460604944a26d80744ef8600, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletBehaviour
 --- !u!114 &-7981129242324867494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,6 +187,19 @@ MonoBehaviour:
   AutoObjectParentSync: 1
   SyncOwnerTransformWhenParented: 1
   AllowOwnerToParent: 0
+--- !u!114 &-7144511127914911647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7908945656235501483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dfa0895460604944a26d80744ef8600, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyBulletBehaviour
+  ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &1809969981607240402
 MonoBehaviour:
   m_ObjectHideFlags: 0

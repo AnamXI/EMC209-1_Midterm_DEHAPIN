@@ -270,7 +270,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBehaviour
   ShowTopMostFoldoutHeaderGroup: 1
-  networkPlayerID: 0
   player1GameObject: {fileID: 0}
   player2GameObject: {fileID: 3729630761442860913}
   player1Visuals: {fileID: 0}
@@ -281,10 +280,6 @@ MonoBehaviour:
   player2BulletPrefab: {fileID: 5602548236912456787, guid: 39223c6c39112eb4bab22a8a540775e3, type: 3}
   player1BulletSpawner: {fileID: 0}
   player2BulletSpawner: {fileID: 343191747644219933}
-  moveSpeed: 5
-  bulletSpeed: 10
-  playerMaxHealth: 3
-  explosionDuration: 0.6
 --- !u!1 &4544746212253415753
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,8 +389,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1874488421
-  m_SortingLayer: 4
+  m_SortingLayerID: 258161929
+  m_SortingLayer: 11
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1160426858468214298, guid: b908cdd84f7bbb145932e30fc0f1dc65, type: 3}
@@ -499,6 +494,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 8375845492609852723, guid: d5e4e87be0f3c154eb1aba0e299cd7ed, type: 3}
+      propertyPath: m_SortingLayer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8375845492609852723, guid: d5e4e87be0f3c154eb1aba0e299cd7ed, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 593068205
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -579,11 +582,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9192333867162148099, guid: c94770ed942856b4fa311260dae4524a, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 9192333867162148099, guid: c94770ed942856b4fa311260dae4524a, type: 3}
       propertyPath: m_SortingLayerID
-      value: -1874488421
+      value: 258161929
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -610,6 +613,14 @@ PrefabInstance:
     - target: {fileID: 1348118549622987055, guid: 2eabebea98cf59b40a90d6beca03b003, type: 3}
       propertyPath: m_Layer
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972542730253159995, guid: 2eabebea98cf59b40a90d6beca03b003, type: 3}
+      propertyPath: m_SortingLayer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972542730253159995, guid: 2eabebea98cf59b40a90d6beca03b003, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 593068205
       objectReference: {fileID: 0}
     - target: {fileID: 4549868842177390449, guid: 2eabebea98cf59b40a90d6beca03b003, type: 3}
       propertyPath: m_LocalPosition.x

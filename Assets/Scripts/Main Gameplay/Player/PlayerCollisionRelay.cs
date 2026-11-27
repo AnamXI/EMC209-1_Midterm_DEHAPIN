@@ -12,14 +12,30 @@ public class PlayerCollisionRelay : NetworkBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!IsServer) return;
+        if (!IsServer || playerBehaviour == null) return;
 
-        if (collision.CompareTag("Enemy"))
+        switch (collision.tag)
         {
-            if (playerBehaviour != null)
-            {
+            case "Boss":
+                playerBehaviour.KillInstantly();
+                break;
+            case "Enemy1":
+                playerBehaviour.TakeDamage(2);
+                break;
+            case "Enemy2":
+                playerBehaviour.TakeDamage(4);
+                break;
+            case "Enemy3":
+                playerBehaviour.TakeDamage(4);
+                break;
+            case "Enemy4":
                 playerBehaviour.TakeDamage(1);
-            }
+                break;
+            case "Bomb":
+                playerBehaviour.TakeDamage(6);
+                break;
+            default:
+                break;
         }
     }
 }

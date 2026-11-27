@@ -13,10 +13,10 @@ public class LoadingLoop : MonoBehaviour
 
     void OnEnable()
     {
-        // 1. Automatically grab the component immediately when turned on
+        // automatically grab the component immediately when turned on
         tmpText = GetComponent<TMP_Text>();
 
-        // 2. Start the animation safely now that tmpText is guaranteed to exist
+        // set variable to coroutine loading dot animation
         loadingCoroutine = StartCoroutine(AnimateLoading());
     }
 
@@ -33,7 +33,6 @@ public class LoadingLoop : MonoBehaviour
         {
             string dots = new string('.', dotCount);
             
-            // This line will no longer throw an error
             tmpText.text = baseText + dots;
             
             dotCount = (dotCount + 1) % 4; 

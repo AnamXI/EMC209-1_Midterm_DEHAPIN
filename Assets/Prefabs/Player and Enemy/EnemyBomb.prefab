@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1830958838490622543}
   m_Layer: 0
   m_Name: EnemyBomb
-  m_TagString: Enemy
+  m_TagString: Bomb
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -113,14 +113,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1910887380
+  GlobalObjectIdHash: 186623336
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -143,9 +143,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   bombVisuals: {fileID: 5102744659101428854}
   bombExplosion: {fileID: 5199332540728544664}
-  moveSpeed: 0.5
   bombMaxHealth: 1
-  explosionDuration: 0.3
 --- !u!114 &1830958838490622543
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -270,8 +268,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: -1874488421
-  m_SortingLayer: 4
+  m_SortingLayerID: 706104891
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1560128223538915501, guid: ae3d7c23bbdcd434b928afc8222a12fe, type: 3}
@@ -385,6 +383,14 @@ PrefabInstance:
     - target: {fileID: 3716111276106904059, guid: cd98082a7d0bcb14d96d913714b1ea4d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4128241504179157510, guid: cd98082a7d0bcb14d96d913714b1ea4d, type: 3}
+      propertyPath: m_SortingLayer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4128241504179157510, guid: cd98082a7d0bcb14d96d913714b1ea4d, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 706104891
       objectReference: {fileID: 0}
     - target: {fileID: 7129968300821546910, guid: cd98082a7d0bcb14d96d913714b1ea4d, type: 3}
       propertyPath: m_Name

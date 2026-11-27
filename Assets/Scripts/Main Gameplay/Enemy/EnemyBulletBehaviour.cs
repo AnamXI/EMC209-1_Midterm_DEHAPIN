@@ -17,7 +17,7 @@ public class EnemyBulletBehaviour : NetworkBehaviour
 
         if (hasHit) return;
 
-        if (collision.CompareTag("Player") || collision.CompareTag("InvisibleWall"))
+        if (collision.CompareTag("Player") || collision.CompareTag("PlayerBullet") || collision.CompareTag("InvisibleWall"))
         {
             hasHit = true;
             
@@ -27,10 +27,6 @@ public class EnemyBulletBehaviour : NetworkBehaviour
             {
                 damageable.TakeDamage(damage);
             }
-
-            // Deal damage to player script here 
-            // PlayerHealth player = collision.GetComponent<PlayerHealth>();
-            // if (player != null) { player.TakeDamage(damage); }
 
             NetworkObject netObj = GetComponent<NetworkObject>();
             
